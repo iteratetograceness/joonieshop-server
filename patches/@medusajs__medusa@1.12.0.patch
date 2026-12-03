@@ -622,3 +622,51 @@ index c55ca0029584bcfb933b09f502b19fd3450b3480..a8e04983f40c8f494d693c26091debe4
 +})(interfaces_1.TransactionBaseService)
 +exports.default = EventBusService
  //# sourceMappingURL=event-bus.js.map
+diff --git a/dist/services/fulfillment-provider.js b/dist/services/fulfillment-provider.js
+--- a/dist/services/fulfillment-provider.js
++++ b/dist/services/fulfillment-provider.js
+@@ -88,7 +88,7 @@
+                                 switch (_b.label) {
+                                     case 0:
+                                         fulfillmentProviderRepo = manager.withRepository(this.fulfillmentProviderRepository_);
+-                                        return [4 /*yield*/, fulfillmentProviderRepo.update({}, { is_installed: false })];
++                                        return [4 /*yield*/, fulfillmentProviderRepo.update({ is_installed: true }, { is_installed: false })];
+                                     case 1:
+                                         _b.sent();
+                                         _b.label = 2;
+diff --git a/dist/services/notification.js b/dist/services/notification.js
+--- a/dist/services/notification.js
++++ b/dist/services/notification.js
+@@ -126,7 +126,7 @@
+                     case 0:
+                         notificationProviderRepository = this.container_.notificationProviderRepository;
+                         model = this.activeManager_.withRepository(notificationProviderRepository);
+-                        return [4 /*yield*/, model.update({}, { is_installed: false })];
++                        return [4 /*yield*/, model.update({ is_installed: true }, { is_installed: false })];
+                     case 1:
+                         _b.sent();
+                         _b.label = 2;
+diff --git a/dist/services/payment-provider.js b/dist/services/payment-provider.js
+--- a/dist/services/payment-provider.js
++++ b/dist/services/payment-provider.js
+@@ -109,7 +109,7 @@
+                                 switch (_a.label) {
+                                     case 0:
+                                         model = transactionManager.withRepository(this.paymentProviderRepository_);
+-                                        return [4 /*yield*/, model.update({}, { is_installed: false })];
++                                        return [4 /*yield*/, model.update({ is_installed: true }, { is_installed: false })];
+                                     case 1:
+                                         _a.sent();
+                                         return [4 /*yield*/, Promise.all(providerIds.map(function (providerId) { return __awaiter(_this, void 0, void 0, function () {
+diff --git a/dist/services/tax-provider.js b/dist/services/tax-provider.js
+--- a/dist/services/tax-provider.js
++++ b/dist/services/tax-provider.js
+@@ -602,7 +602,7 @@
+                 switch (_b.label) {
+                     case 0:
+                         model = this.activeManager_.withRepository(this.taxProviderRepo_);
+-                        return [4 /*yield*/, model.update({}, { is_installed: false })];
++                        return [4 /*yield*/, model.update({ is_installed: true }, { is_installed: false })];
+                     case 1:
+                         _b.sent();
+                         _b.label = 2;
